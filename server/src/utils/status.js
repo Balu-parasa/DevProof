@@ -13,18 +13,18 @@ async function recalculateEntryStatus(entryId) {
   if (!entry) return null;
 
   const testCases = await TestCase.find({ entryId });
-  const allTestsPass = testCases.length >= 3 && testCases.every((tc) => tc.passed === true);
-  const hasAllChecklist = REQUIRED_CHECKLIST_ITEMS.every((item) => entry.checklist.includes(item));
-  const hasExplanation = typeof entry.explanation === 'string' && entry.explanation.trim().length >= 50;
+  const hasFailedTest = testCases.some((tc) => tc.passed === false);
+  const hasIssues = Boolean(entry.syntaxError) || (Array.isArray(entry.findings) && entry.findings.length > 0);
 
-  let nextStatus = 'Unverified';
-  if (allTestsPass && hasAllChecklist && hasExplanation) {
+  let nextStatus = hasIssues ? 'Needs review' : 'Auto-checked';
+
+  if (hasFailedTest) {
+    entry.developerConfirmed = false;
+  } else if (entry.developerConfirmed) {
     nextStatus = 'Verified';
-  } else if (allTestsPass) {
-    nextStatus = 'Tested';
   }
 
-  if (entry.status !== nextStatus) {
+  if (entry.status !== nextStatus || hasFailedTest) {
     entry.status = nextStatus;
     await entry.save();
   }

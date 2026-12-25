@@ -62,11 +62,14 @@ router.post('/', auth, async (req, res) => {
     if (!entry) return;
 
     const { input, expected, actual, passed } = req.body;
+    if (!input?.trim() || !expected?.trim() || !actual?.trim()) {
+      return res.status(400).json({ message: 'Input, expected, and actual are required.' });
+    }
     const testCase = new TestCase({
       entryId: entry._id,
-      input,
-      expected,
-      actual,
+      input: input.trim(),
+      expected: expected.trim(),
+      actual: actual.trim(),
       passed: Boolean(passed)
     });
     await testCase.save();
