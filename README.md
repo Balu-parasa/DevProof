@@ -135,9 +135,9 @@ Copy `server/.env.example` to `server/.env` and set `MONGODB_URI` and `JWT_SECRE
 ## 7. AI Development Experience
 I used Code0 for the initial backend and Antigravity for later fixes and features.
 
-1. **Database models:** Code0 created them. I found a required `explanation` field would block new entries, and had it made optional.
-2. **Authentication API:** Code0 created register and login with bcrypt and JWT. Verified by testing registration and login.
-3. **Entry API:** Code0 created the CRUD routes. Review found that editing code deleted the entry. This was fixed in Antigravity and retested.
+1. **Database models.** Code0 help: generated the Mongoose schemas. I verified: reviewed the fields and found `explanation` was required. Outcome: made it optional so new entries can be created.
+2. **Authentication API.** Code0 help: generated register and login with bcrypt and JWT. I verified: tested registration and login. Outcome: working token-based login.
+3. **Entry API.** Code0 help: generated the CRUD routes. I verified: reviewed the code and found editing code deleted the entry. Outcome: fixed using Antigravity and retested.
 
 ## 8. Known Limitations
 - The scan is pattern-based and can miss problems or raise false alarms.
