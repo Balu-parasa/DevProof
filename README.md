@@ -113,3 +113,28 @@ npm start
 cd client
 npm run dev
 ```
+
+## 6. Setup
+Requires Node.js 18+ and MongoDB (local or Atlas).
+
+```bash
+git clone https://github.com/Balu-parasa/DevProof.git
+cd DevProof/server && npm install
+cd ../client && npm install
+```
+
+Copy `server/.env.example` to `server/.env` and set `MONGODB_URI` and `JWT_SECRET`.
+
+## 7. AI Development Experience
+I used Code0 for the initial backend and Antigravity for later fixes and features.
+
+1. **Database models:** Code0 created them. I found a required `explanation` field would block new entries, and had it made optional.
+2. **Authentication API:** Code0 created register and login with bcrypt and JWT. Verified by testing registration and login.
+3. **Entry API:** Code0 created the CRUD routes. Review found that editing code deleted the entry. This was fixed in Antigravity and retested.
+
+## 8. Known Limitations
+- The scan is pattern-based and can miss problems or raise false alarms.
+- Uploaded code is never executed; test results are entered by the user.
+- Uploads are limited to 20 JS/TS files of 100 KB each.
+
+## 9. Screenshots
