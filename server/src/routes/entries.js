@@ -66,10 +66,35 @@ router.post('/', auth, async (req, res) => {
   }
 });
 
+function needsReanalysis(entry) {
+  return !Array.isArray(entry.autoChecklist) || entry.autoChecklist.length === 0 || !entry.explanationOutline;
+}
+
+async function reanalyzeEntry(entry) {
+  const analysis = analyzeCode(entry.code);
+  const hasIssues = Boolean(analysis.syntaxError) || analysis.findings.length > 0;
+  entry.findings = analysis.findings;
+  entry.riskLevel = analysis.riskLevel;
+  entry.syntaxError = analysis.syntaxError;
+  entry.autoChecklist = analysis.autoChecklist;
+  entry.explanationOutline = analysis.explanationOutline;
+  entry.suggestedTests = analysis.suggestedTests;
+  entry.developerConfirmed = false;
+  entry.findingNotes = [];
+  entry.status = hasIssues ? 'Needs review' : 'Auto-checked';
+  await entry.save();
+  return entry;
+}
+
 // List entries (own only)
 router.get('/', auth, async (req, res) => {
   try {
     const entries = await Entry.find({ ownerId: req.user.id });
+    for (let i = 0; i < entries.length; i += 1) {
+      if (needsReanalysis(entries[i])) {
+        entries[i] = await reanalyzeEntry(entries[i]);
+      }
+    }
     res.json(entries);
   } catch (err) {
     handleError(res, err);
@@ -82,8 +107,11 @@ router.get('/:id', auth, async (req, res) => {
     return res.status(400).json({ message: 'Invalid ID' });
   }
   try {
-    const entry = await Entry.findOne({ _id: req.params.id, ownerId: req.user.id });
+    let entry = await Entry.findOne({ _id: req.params.id, ownerId: req.user.id });
     if (!entry) return res.status(404).json({ message: 'Entry not found' });
+    if (needsReanalysis(entry)) {
+      entry = await reanalyzeEntry(entry);
+    }
     res.json(entry);
   } catch (err) {
     handleError(res, err);

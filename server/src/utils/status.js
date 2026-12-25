@@ -13,18 +13,19 @@ async function recalculateEntryStatus(entryId) {
   if (!entry) return null;
 
   const testCases = await TestCase.find({ entryId });
-  const hasFailedTest = testCases.some((tc) => tc.passed === false);
+  const isComplete = (tc) => Boolean(tc.input?.trim() && tc.expected?.trim() && tc.actual?.trim());
+  const hasFailedOrIncompleteTest = testCases.some((tc) => tc.passed === false || !isComplete(tc));
   const hasIssues = Boolean(entry.syntaxError) || (Array.isArray(entry.findings) && entry.findings.length > 0);
 
   let nextStatus = hasIssues ? 'Needs review' : 'Auto-checked';
 
-  if (hasFailedTest) {
+  if (hasFailedOrIncompleteTest) {
     entry.developerConfirmed = false;
   } else if (entry.developerConfirmed) {
     nextStatus = 'Verified';
   }
 
-  if (entry.status !== nextStatus || hasFailedTest) {
+  if (entry.status !== nextStatus || hasFailedOrIncompleteTest) {
     entry.status = nextStatus;
     await entry.save();
   }

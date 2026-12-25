@@ -54,7 +54,7 @@ export function LandingPage() {
               Don&apos;t just ship AI code. Prove it.
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-base font-medium text-[#1E1147]/75 sm:text-lg">
-              Record AI-generated snippets, attach passing test cases, and complete your security checklist before anything reaches production.
+              Upload AI-generated files for instant syntax and risk checks, review any findings, and confirm before shipping. Tests are optional.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -134,18 +134,18 @@ export function LandingPage() {
           {[
             {
               step: '01',
-              title: 'Record',
-              desc: 'Log the project, task, AI tool used, and the exact generated code snippet in one place.'
+              title: 'Upload',
+              desc: 'Drop up to 20 AI-generated JS/TS files or paste a snippet to create entries in seconds.'
             },
             {
               step: '02',
-              title: 'Test',
-              desc: 'Attach concrete test cases with inputs, expected outputs, and actual results. Three passing tests unlock Tested.'
+              title: 'Automatic Checks',
+              desc: 'Every entry is parsed for syntax errors and scanned for secrets, unsafe eval/HTML, and missing error handling.'
             },
             {
               step: '03',
-              title: 'Verify',
-              desc: 'Complete the 4-point security checklist and write your explanation. Editing code resets verification automatically.'
+              title: 'Review & Confirm',
+              desc: 'Review findings, add notes where needed, optionally attach test results, and confirm to mark Verified.'
             }
           ].map((card) => (
             <div key={card.title} className="rounded-2xl border border-[#E5DCFA] bg-white p-6 shadow-card">
