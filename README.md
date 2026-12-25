@@ -1,5 +1,12 @@
 # DevProof — Full Application Documentation
 
+**MERN stack application**
+
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+
 ## 1. Problem Statement
 Developers increasingly ship AI-generated code (from tools like Cursor, Copilot, or Claude) without systematically checking for syntax errors, security risks, or edge cases. **DevProof** solves this by providing a structured workspace where developers upload or record AI-generated code, receive instant automated static analysis (without executing untrusted code), review findings, optionally attach test results, and explicitly confirm verification before shipping.
 
