@@ -138,3 +138,8 @@ I used Code0 for the initial backend and Antigravity for later fixes and feature
 - Uploads are limited to 20 JS/TS files of 100 KB each.
 
 ## 9. Screenshots
+
+![Landing page](screenshots/landing.png)
+![Dashboard](screenshots/dashboard.png)
+![Needs review](screenshots/needs-review.png)
+![Verified entry](screenshots/verified.png)
